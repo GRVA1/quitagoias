@@ -67,7 +67,13 @@ app.post('/api/submit', upload.any(), async (req, res) => {
   try {
     const fields = req.body || {};
     const files = req.files || [];
-    const role = fields.role;
+    let role = fields.role;
+    // Inferir role se não veio no multipart body
+    if (!role) {
+      if (fields.pf_nome || fields.pf_cpf) role = 'PF';
+      else if (fields.pj_nome || fields.pj_cnpj) role = 'PJ';
+      else if (fields.rep_nome || fields.contrib_id) role = 'REP';
+    }
     if (!role || !['PF','PJ','REP'].includes(role)) {
       return res.status(400).json({ error: 'Perfil inválido.' });
     }
