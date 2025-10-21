@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quitagoias — Cadastro de Transação Tributária</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f7f7fb; --card:#ffffff; --txt:#1f2937; --muted:#6b7280; --brand:#0b5d3b; --brand-2:#0033a0; --danger:#b91c1c; --ok:#065f46; --border:#e5e7eb; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--txt);background:var(--bg)}
+    .container{max-width:980px;margin:24px auto;padding:0 16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+    header.hero{padding:22px 24px 8px}
+    header.hero h1{margin:0 0 6px;font-weight:700;font-size:1.45rem}
+    header.hero p{margin:0;color:var(--muted)}
+    form{padding:20px 24px 28px}
+    .grid{display:grid;gap:16px}
+    .grid.cols-2{grid-template-columns:1fr 1fr}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:860px){.grid.cols-2,.grid.cols-3{grid-template-columns:1fr}}
+    fieldset{border:1px solid var(--border);border-radius:12px;padding:16px}
+    legend{font-weight:600;padding:0 8px}
+    label{display:block;font-size:.95rem;margin:6px 0;font-weight:500}
+    .req::after{content:" *";color:var(--danger)}
+    input[type="text"],input[type="email"],input[type="tel"],input[type="date"],select{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1rem;background:#fff;outline:none;transition:border .15s ease}
+    input:focus,select:focus{border-color:var(--brand-2)}
+    .muted{color:var(--muted);font-size:.92rem}
+    .hint{color:var(--muted);font-size:.9rem;margin-top:4px}
+    .files-list{margin-top:8px;font-size:.92rem;color:var(--muted)}
+    .files-list li{margin:2px 0}
+    .hidden{display:none!important}
+    .hr{height:1px;background:var(--border);margin:12px 0 16px}
+    .roles{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+    .role{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    button,.btn{cursor:pointer;border:1px solid transparent;background:var(--brand);color:#fff;padding:10px 14px;border-radius:12px;font-weight:600}
+    .btn.secondary{background:#fff;color:var(--brand);border-color:var(--brand)}
+    .footer{font-size:.9rem;color:var(--muted)}
+    .masthead{background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px}
+    .brand-left{display:flex;align-items:center;gap:12px}
+    .brand-text{display:flex;flex-direction:column;line-height:1}
+    .pge-title{font-size:.9rem;color:#4b5563}
+    .goias{font-weight:800;font-size:1.15rem;color:#0b5d3b;letter-spacing:.3px}
+    .brand-right{display:flex;align-items:center}
+    .brand-img{display:block;height:44px;object-fit:contain}
+    .brand-img.quita{height:38px}
+    @media (max-width:680px){.brand-img{height:36px}.brand-img.quita{height:32px}}
+  </style>
+</head>
+<body>
+  <header class="masthead" aria-label="Identidade Visual">
+    <div class="brand-left">
+      <img src="assets/pgego.png" alt="PGE Goiás — Ágil, Moderna, Eficiente" class="brand-img pge" />
+      <div class="brand-text">
+        <span class="pge-title">Procuradoria-Geral do Estado</span>
+        <span class="goias">Goiás</span>
+      </div>
+    </div>
+    <div class="brand-right">
+      <img src="assets/quitagoias.png" alt="Quitagoiás — Programa de Transação Tributária e Quitação de Dívidas" class="brand-img quita" />
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <header class="hero">
+        <h1>Quitagoias — Cadastro de Transação Tributária</h1>
+        <p>Selecione o perfil e envie a documentação exigida. Campos com “*” são obrigatórios.</p>
+      </header>
+
+      <form id="transacaoForm" enctype="multipart/form-data" novalidate>
+        <!-- Perfis (apenas um) -->
+        <div class="grid">
+          <div>
+            <div class="section-title">1) Selecione o perfil</div>
+            <div class="roles">
+              <label class="role"><input type="radio" name="role" id="rolePF" value="PF" /> Pessoa Física</label>
+              <label class="role"><input type="radio" name="role" id="rolePJ" value="PJ" /> Pessoa Jurídica</label>
+              <label class="role"><input type="radio" name="role" id="roleREP" value="REP" /> Representante</label>
+            </div>
+            <div class="hint">A documentação do perfil escolhido torna-se obrigatória.</div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <!-- PF -->
+        <fieldset id="secPF" class="hidden">
+          <legend>Pessoa Física</legend>
+          <div class="grid cols-2">
+            <div>
+              <label class="req" for="pf_nome">Nome</label>
+              <input id="pf_nome" name="pf_nome" type="text" autocomplete="name" />
+            </div>
+            <div>
+              <label class="req" for="pf_cpf">CPF</label>
+              <input id="pf_cpf" name="pf_cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" />
+            </div>
+            <div>
+              <label class="req" for="pf_email">E-mail</label>
+              <input id="pf_email" name="pf_email" type="email" autocomplete="email" />
+            </div>
+            <div>
+              <label class="req" for="pf_tel">Telefone</label>
+              <input id="pf_tel" name="pf_tel" type="tel" placeholder="(00) 00000-0000" />
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <div>
+              <label class="req" for="pf_docid">Documento oficial de identificação</label>
+              <input id="pf_docid" name="pf_docid" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+            <div>
+              <label class="req" for="pf_endereco">Comprovante de endereço</label>
+              <input id="pf_endereco" name="pf_endereco" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- PJ -->
+        <fieldset id="secPJ" class="hidden">
+          <legend>Pessoa Jurídica</legend>
+          <div class="grid cols-2">
+            <div>
+              <label class="req" for="pj_nome">Nome da Empresa</label>
+              <input id="pj_nome" name="pj_nome" type="text" />
+            </div>
+            <div>
+              <label class="req" for="pj_cnpj">CNPJ</label>
+              <input id="pj_cnpj" name="pj_cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" />
+            </div>
+            <div>
+              <label class="req" for="pj_email">E-mail</label>
+              <input id="pj_email" name="pj_email" type="email" />
+            </div>
+            <div>
+              <label class="req" for="pj_tel">Telefone</label>
+              <input id="pj_tel" name="pj_tel" type="tel" placeholder="(00) 00000-0000" />
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <div>
+              <label class="req" for="pj_docid">Documento oficial de identificação</label>
+              <input id="pj_docid" name="pj_docid" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+            <div>
+              <label class="req" for="pj_endereco">Comprovante de endereço</label>
+              <input id="pj_endereco" name="pj_endereco" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+            <div>
+              <label class="req" for="pj_contrato">Contrato Social</label>
+              <input id="pj_contrato" name="pj_contrato" type="file" accept=".pdf" />
+            </div>
+            <div>
+              <label class="req" for="pj_juceg">Certidão atualizada da JUCEG</label>
+              <input id="pj_juceg" name="pj_juceg" type="file" accept=".pdf" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- REPRESENTANTE -->
+        <fieldset id="secREP" class="hidden">
+          <legend>Representante (PF ou PJ)</legend>
+          <div class="grid cols-3">
+            <div>
+              <label class="req" for="rep_tipo">Tipo de Representante</label>
+              <select id="rep_tipo" name="rep_tipo">
+                <option value="">Selecione</option>
+                <option value="PF">Pessoa Física</option>
+                <option value="PJ">Pessoa Jurídica</option>
+              </select>
+            </div>
+            <div>
+              <label class="req" for="rep_nome">Nome do Representante</label>
+              <input id="rep_nome" name="rep_nome" type="text" />
+            </div>
+            <div>
+              <label class="req" for="rep_cpf">CPF do Representante</label>
+              <input id="rep_cpf" name="rep_cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" />
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <div>
+              <label class="req" for="rep_docid">Documento oficial de identificação</label>
+              <input id="rep_docid" name="rep_docid" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+            <div>
+              <label class="req" for="rep_endereco">Comprovante de endereço</label>
+              <input id="rep_endereco" name="rep_endereco" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <div>
+              <label class="req" for="rep_proc">Procuração</label>
+              <input id="rep_proc" name="rep_proc" type="file" accept=".pdf" />
+            </div>
+            <div id="rep_pj_only" class="hidden">
+              <label class="req" for="rep_contrato">Contrato Social (se representante PJ)</label>
+              <input id="rep_contrato" name="rep_contrato" type="file" accept=".pdf" />
+              <label class="req" for="rep_juceg" style="margin-top:8px;">Certidão atualizada da JUCEG (se representante PJ)</label>
+              <input id="rep_juceg" name="rep_juceg" type="file" accept=".pdf" />
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <div>
+              <label class="req" for="contrib_id">CPF/CNPJ do Contribuinte Representado</label>
+              <input id="contrib_id" name="contrib_id" type="text" placeholder="CPF ou CNPJ" />
+            </div>
+            <div>
+              <label class="req" for="rep_email">E-mail</label>
+              <input id="rep_email" name="rep_email" type="email" />
+            </div>
+            <div>
+              <label class="req" for="rep_tel">Telefone</label>
+              <input id="rep_tel" name="rep_tel" type="tel" placeholder="(00) 00000-0000" />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="hr"></div>
+
+        <div class="grid cols-2">
+          <div>
+            <label for="local">Local</label>
+            <input id="local" name="local" type="text" placeholder="Cidade/UF" />
+          </div>
+          <div>
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" />
+          </div>
+        </div>
+        <div class="grid">
+          <label><input id="aceite" type="checkbox" /> Declaro verdadeiras as informações prestadas e concordo com o tratamento dos dados para análise do cadastro.</label>
+          <div class="muted">* Campos obrigatórios conforme o perfil selecionado.</div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="cta">
+          <button type="submit" class="btn">Enviar cadastro</button>
+          <button type="reset" class="btn secondary">Limpar</button>
+          <span id="feedback" class="muted"></span>
+        </div>
+      </form>
+    </div>
+
+    <p class="footer" style="margin:16px 8px;">Quitagoias — Envio por e-mail automático</p>
+  </div>
+
+  <script>
+    const $ = (sel)=>document.querySelector(sel);
+    const $$ = (sel)=>Array.from(document.querySelectorAll(sel));
+    const rolePF=$('#rolePF'), rolePJ=$('#rolePJ'), roleREP=$('#roleREP');
+    const secPF=$('#secPF'), secPJ=$('#secPJ'), secREP=$('#secREP');
+    const repTipo=$('#rep_tipo'), repPJonly=$('#rep_pj_only');
+
+    $$('input[name="role"]').forEach(r=>{
+      r.addEventListener('change',()=>{
+        secPF.classList.add('hidden'); secPJ.classList.add('hidden'); secREP.classList.add('hidden');
+        if(r.id==='rolePF') secPF.classList.remove('hidden');
+        if(r.id==='rolePJ') secPJ.classList.remove('hidden');
+        if(r.id==='roleREP') secREP.classList.remove('hidden');
+        repPJonly.classList.toggle('hidden', !(r.id==='roleREP' && repTipo.value==='PJ'));
+      });
+    });
+    repTipo.addEventListener('change',()=>{
+      repPJonly.classList.toggle('hidden', !(roleREP.checked && repTipo.value==='PJ'));
+    });
+
+    // data hoje
+    const today=new Date(); const yyyy=today.getFullYear(); const mm=String(today.getMonth()+1).padStart(2,'0'); const dd=String(today.getDate()).padStart(2,'0');
+    document.getElementById('data').value=`${yyyy}-${mm}-${dd}`;
+
+    function ensureFilesSelected(ids){ for(const id of ids){ const el=document.getElementById(id); if(!el) continue; if(!el.files||el.files.length===0) return false; } return true; }
+
+    function validate(){
+      const errors=[];
+      const role = ($('input[name="role"]:checked')||{}).value;
+      if(!role) errors.push('Selecione um perfil (PF, PJ ou Representante).');
+      if(!$('#aceite').checked) errors.push('É necessário aceitar a declaração.');
+
+      if(role==='PF'){
+        if(!$('#pf_nome').value) errors.push('PF: Nome é obrigatório.');
+        if(!$('#pf_cpf').value) errors.push('PF: CPF é obrigatório.');
+        if(!$('#pf_email').value) errors.push('PF: E-mail é obrigatório.');
+        if(!$('#pf_tel').value) errors.push('PF: Telefone é obrigatório.');
+        if(!ensureFilesSelected(['pf_docid','pf_endereco'])) errors.push('PF: anexar Documento de identificação e Comprovante de endereço.');
+      }
+      if(role==='PJ'){
+        ['pj_nome','pj_cnpj','pj_email','pj_tel'].forEach(id=>{ if(!document.getElementById(id).value) errors.push('PJ: campo obrigatório ausente ('+id+').'); });
+        if(!ensureFilesSelected(['pj_docid','pj_endereco','pj_contrato','pj_juceg'])) errors.push('PJ: anexar todos os documentos obrigatórios.');
+      }
+      if(role==='REP'){
+        if(!$('#rep_tipo').value) errors.push('Representante: selecione o tipo (PF ou PJ).');
+        ['rep_nome','rep_cpf','contrib_id','rep_email','rep_tel'].forEach(id=>{ if(!document.getElementById(id).value) errors.push('Representante: campo obrigatório ausente ('+id+').'); });
+        const baseOK=ensureFilesSelected(['rep_docid','rep_endereco','rep_proc']); if(!baseOK) errors.push('Representante: anexar Documento de identificação, Comprovante de endereço e Procuração.');
+        if($('#rep_tipo').value==='PJ'){ if(!ensureFilesSelected(['rep_contrato','rep_juceg'])) errors.push('Representante PJ: anexar Contrato Social e Certidão da JUCEG.'); }
+      }
+      return errors;
+    }
+
+    const form=document.getElementById('transacaoForm');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const out=$('#feedback'); out.textContent=''; out.style.color='';
+      const errors=validate(); if(errors.length){ out.textContent=errors.join(' '); out.style.color='#b91c1c'; return; }
+
+      const fd = new FormData(form);
+      const role = ($('input[name="role"]:checked')||{}).value;
+      fd.append('role', role);
+
+      const resp = await fetch('/api/submit', { method:'POST', body: fd });
+      if(!resp.ok){ out.textContent='Falha no envio. Tente novamente.'; out.style.color='#b91c1c'; return; }
+      const data = await resp.json();
+      out.innerHTML = `Enviado com sucesso. Protocolo: <strong>${data.submissionId}</strong>.`;
+      out.style.color = '#065f46';
+      form.reset(); secPF.classList.add('hidden'); secPJ.classList.add('hidden'); secREP.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
