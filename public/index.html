@@ -19,13 +19,12 @@
     form{padding:20px 24px 28px}
     .grid{display:grid;gap:16px}
     .grid.cols-2{grid-template-columns:1fr 1fr}
-    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
-    @media (max-width:860px){.grid.cols-2,.grid.cols-3{grid-template-columns:1fr}}
+    @media (max-width:860px){.grid.cols-2{grid-template-columns:1fr}}
     fieldset{border:1px solid var(--border);border-radius:12px;padding:16px}
     legend{font-weight:600;padding:0 8px}
     label{display:block;font-size:.95rem;margin:6px 0;font-weight:500}
     .req::after{content:" *";color:var(--danger)}
-    input[type="text"],input[type="email"],input[type="tel"],input[type="date"],select{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1rem;background:#fff;outline:none;transition:border .15s ease}
+    input[type="text"],input[type="email"],input[type="tel"],select{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:1rem;background:#fff;outline:none;transition:border .15s ease}
     input:focus,select:focus{border-color:var(--brand-2)}
     .muted{color:var(--muted);font-size:.92rem}
     .hint{color:var(--muted);font-size:.9rem;margin-top:4px}
@@ -41,23 +40,17 @@
     .footer{font-size:.9rem;color:var(--muted)}
     .masthead{background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px}
     .brand-left{display:flex;align-items:center;gap:12px}
-    .brand-text{display:flex;flex-direction:column;line-height:1}
-    .pge-title{font-size:.9rem;color:#4b5563}
-    .goias{font-weight:800;font-size:1.15rem;color:#0b5d3b;letter-spacing:.3px}
     .brand-right{display:flex;align-items:center}
     .brand-img{display:block;height:44px;object-fit:contain}
     .brand-img.quita{height:38px}
     @media (max-width:680px){.brand-img{height:36px}.brand-img.quita{height:32px}}
+    .note{font-size:.9rem;color:#374151;background:#f9fafb;border:1px solid var(--border);padding:10px 12px;border-radius:12px}
   </style>
 </head>
 <body>
   <header class="masthead" aria-label="Identidade Visual">
     <div class="brand-left">
-      <img src="assets/pgego.png" alt="PGE Goiás — Ágil, Moderna, Eficiente" class="brand-img pge" />
-      <div class="brand-text">
-        <span class="pge-title">Procuradoria-Geral do Estado</span>
-        <span class="goias">Goiás</span>
-      </div>
+      <img src="assets/pgego.png" alt="PGE Goiás — marca" class="brand-img pge" />
     </div>
     <div class="brand-right">
       <img src="assets/quitagoias.png" alt="Quitagoiás — Programa de Transação Tributária e Quitação de Dívidas" class="brand-img quita" />
@@ -79,7 +72,7 @@
             <div class="roles">
               <label class="role"><input type="radio" name="role" id="rolePF" value="PF" /> Pessoa Física</label>
               <label class="role"><input type="radio" name="role" id="rolePJ" value="PJ" /> Pessoa Jurídica</label>
-              <label class="role"><input type="radio" name="role" id="roleREP" value="REP" /> Representante</label>
+              <label class="role"><input type="radio" name="role" id="roleREP" value="REP" /> Procurador/Representante</label>
             </div>
             <div class="hint">A documentação do perfil escolhido torna-se obrigatória.</div>
           </div>
@@ -97,7 +90,7 @@
             </div>
             <div>
               <label class="req" for="pf_cpf">CPF</label>
-              <input id="pf_cpf" name="pf_cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" />
+              <input id="pf_cpf" name="pf_cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" />
             </div>
             <div>
               <label class="req" for="pf_email">E-mail</label>
@@ -105,10 +98,11 @@
             </div>
             <div>
               <label class="req" for="pf_tel">Telefone</label>
-              <input id="pf_tel" name="pf_tel" type="tel" placeholder="(00) 00000-0000" />
+              <input id="pf_tel" name="pf_tel" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" />
             </div>
           </div>
-          <div class="grid cols-2">
+          <!-- uploads em lista (uma por linha) -->
+          <div class="grid">
             <div>
               <label class="req" for="pf_docid">Documento oficial de identificação</label>
               <input id="pf_docid" name="pf_docid" type="file" accept=".pdf,.jpg,.jpeg,.png" />
@@ -130,7 +124,7 @@
             </div>
             <div>
               <label class="req" for="pj_cnpj">CNPJ</label>
-              <input id="pj_cnpj" name="pj_cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" />
+              <input id="pj_cnpj" name="pj_cnpj" type="text" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" />
             </div>
             <div>
               <label class="req" for="pj_email">E-mail</label>
@@ -138,10 +132,11 @@
             </div>
             <div>
               <label class="req" for="pj_tel">Telefone</label>
-              <input id="pj_tel" name="pj_tel" type="tel" placeholder="(00) 00000-0000" />
+              <input id="pj_tel" name="pj_tel" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" />
             </div>
           </div>
-          <div class="grid cols-2">
+          <!-- uploads em lista -->
+          <div class="grid">
             <div>
               <label class="req" for="pj_docid">Documento oficial de identificação</label>
               <input id="pj_docid" name="pj_docid" type="file" accept=".pdf,.jpg,.jpeg,.png" />
@@ -163,7 +158,7 @@
 
         <!-- REPRESENTANTE -->
         <fieldset id="secREP" class="hidden">
-          <legend>Representante (PF ou PJ)</legend>
+          <legend>Procurador/Representante (PF ou PJ)</legend>
           <div class="grid cols-3">
             <div>
               <label class="req" for="rep_tipo">Tipo de Representante</label>
@@ -179,10 +174,11 @@
             </div>
             <div>
               <label class="req" for="rep_cpf">CPF do Representante</label>
-              <input id="rep_cpf" name="rep_cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" />
+              <input id="rep_cpf" name="rep_cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" />
             </div>
           </div>
-          <div class="grid cols-2">
+          <!-- uploads em lista -->
+          <div class="grid">
             <div>
               <label class="req" for="rep_docid">Documento oficial de identificação</label>
               <input id="rep_docid" name="rep_docid" type="file" accept=".pdf,.jpg,.jpeg,.png" />
@@ -191,8 +187,6 @@
               <label class="req" for="rep_endereco">Comprovante de endereço</label>
               <input id="rep_endereco" name="rep_endereco" type="file" accept=".pdf,.jpg,.jpeg,.png" />
             </div>
-          </div>
-          <div class="grid cols-2">
             <div>
               <label class="req" for="rep_proc">Procuração</label>
               <input id="rep_proc" name="rep_proc" type="file" accept=".pdf" />
@@ -207,7 +201,7 @@
           <div class="grid cols-2">
             <div>
               <label class="req" for="contrib_id">CPF/CNPJ do Contribuinte Representado</label>
-              <input id="contrib_id" name="contrib_id" type="text" placeholder="CPF ou CNPJ" />
+              <input id="contrib_id" name="contrib_id" type="text" inputmode="numeric" maxlength="18" placeholder="CPF ou CNPJ" />
             </div>
             <div>
               <label class="req" for="rep_email">E-mail</label>
@@ -215,26 +209,20 @@
             </div>
             <div>
               <label class="req" for="rep_tel">Telefone</label>
-              <input id="rep_tel" name="rep_tel" type="tel" placeholder="(00) 00000-0000" />
+              <input id="rep_tel" name="rep_tel" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" />
             </div>
           </div>
         </fieldset>
 
         <div class="hr"></div>
 
-        <div class="grid cols-2">
-          <div>
-            <label for="local">Local</label>
-            <input id="local" name="local" type="text" placeholder="Cidade/UF" />
-          </div>
-          <div>
-            <label for="data">Data</label>
-            <input id="data" name="data" type="date" />
-          </div>
+        <div class="note">
+          <strong>Observação:</strong> Nos termos do artigo 5°, § 5° do Edital n° 001/2025, o solicitante poderá ser estado a complementar as informações ou documentação necessária para formalização do cadastro, através do e-mail informado. Fique atento às comunicações oficiais.
         </div>
-        <div class="grid">
-          <label><input id="aceite" type="checkbox" /> Declaro verdadeiras as informações prestadas e concordo com o tratamento dos dados para análise do cadastro.</label>
-          <div class="muted">* Campos obrigatórios conforme o perfil selecionado.</div>
+
+        <div class="grid" style="margin-top:12px">
+          <label><input id="aceite1" type="checkbox" /> Declaro verdadeiras as informações prestadas, sob as penas da lei.</label>
+          <label><input id="aceite2" type="checkbox" /> Concordo com o tratamento dos dados para análise do cadastro, nos termos da Lei Geral de Proteção de Dados.</label>
         </div>
 
         <div class="hr"></div>
@@ -244,6 +232,8 @@
           <button type="reset" class="btn secondary">Limpar</button>
           <span id="feedback" class="muted"></span>
         </div>
+
+        <p class="muted" style="margin-top:12px">Comprovante de protocolo será enviado ao e-mail informado.</p>
       </form>
     </div>
 
@@ -270,32 +260,56 @@
       repPJonly.classList.toggle('hidden', !(roleREP.checked && repTipo.value==='PJ'));
     });
 
-    // data hoje
-    const today=new Date(); const yyyy=today.getFullYear(); const mm=String(today.getMonth()+1).padStart(2,'0'); const dd=String(today.getDate()).padStart(2,'0');
-    document.getElementById('data').value=`${yyyy}-${mm}-${dd}`;
+    // Máscaras e restrição numérica
+    function onlyDigits(s){ return (s||'').replace(/\D+/g,''); }
+    function maskCPF(v){ v=onlyDigits(v).slice(0,11); return v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); }
+    function maskCNPJ(v){ v=onlyDigits(v).slice(0,14); return v.replace(/(\d{2})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1/$2').replace(/(\d{4})(\d{1,2})$/,'$1-$2'); }
+    function maskPhone(v){ v=onlyDigits(v).slice(0,11); if(v.length<=10){return v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3').trim();} return v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3').trim(); }
 
-    function ensureFilesSelected(ids){ for(const id of ids){ const el=document.getElementById(id); if(!el) continue; if(!el.files||el.files.length===0) return false; } return true; }
+    const inputs = [
+      { id:'pf_cpf', mask:maskCPF },
+      { id:'pj_cnpj', mask:maskCNPJ },
+      { id:'rep_cpf', mask:maskCPF },
+      { id:'contrib_id', mask:(v)=>{ const d=onlyDigits(v); return d.length<=11?maskCPF(v):maskCNPJ(v); } },
+      { id:'pf_tel', mask:maskPhone },
+      { id:'pj_tel', mask:maskPhone },
+      { id:'rep_tel', mask:maskPhone },
+    ];
+    inputs.forEach(({id,mask})=>{ const el=document.getElementById(id); if(!el) return; el.addEventListener('input',()=>{ el.value = mask(el.value); }); });
+
+    function ensureFilesSelected(ids){
+      for(const id of ids){ const el=document.getElementById(id); if(!el) continue; if(!el.files||el.files.length===0) return false; }
+      return true;
+    }
 
     function validate(){
       const errors=[];
       const role = ($('input[name="role"]:checked')||{}).value;
-      if(!role) errors.push('Selecione um perfil (PF, PJ ou Representante).');
-      if(!$('#aceite').checked) errors.push('É necessário aceitar a declaração.');
+      if(!role) errors.push('Selecione um perfil (PF, PJ ou Procurador/Representante).');
+      if(!$('#aceite1').checked) errors.push('É necessário aceitar: Declaro verdadeiras as informações prestadas, sob as penas da lei.');
+      if(!$('#aceite2').checked) errors.push('É necessário aceitar: Concordo com o tratamento dos dados (LGPD).');
 
       if(role==='PF'){
         if(!$('#pf_nome').value) errors.push('PF: Nome é obrigatório.');
-        if(!$('#pf_cpf').value) errors.push('PF: CPF é obrigatório.');
+        if(onlyDigits($('#pf_cpf').value).length!==11) errors.push('PF: CPF inválido.');
         if(!$('#pf_email').value) errors.push('PF: E-mail é obrigatório.');
-        if(!$('#pf_tel').value) errors.push('PF: Telefone é obrigatório.');
+        if(onlyDigits($('#pf_tel').value).length<10) errors.push('PF: Telefone inválido.');
         if(!ensureFilesSelected(['pf_docid','pf_endereco'])) errors.push('PF: anexar Documento de identificação e Comprovante de endereço.');
       }
       if(role==='PJ'){
-        ['pj_nome','pj_cnpj','pj_email','pj_tel'].forEach(id=>{ if(!document.getElementById(id).value) errors.push('PJ: campo obrigatório ausente ('+id+').'); });
+        if(!$('#pj_nome').value) errors.push('PJ: Nome da Empresa é obrigatório.');
+        if(onlyDigits($('#pj_cnpj').value).length!==14) errors.push('PJ: CNPJ inválido.');
+        if(!$('#pj_email').value) errors.push('PJ: E-mail é obrigatório.');
+        if(onlyDigits($('#pj_tel').value).length<10) errors.push('PJ: Telefone inválido.');
         if(!ensureFilesSelected(['pj_docid','pj_endereco','pj_contrato','pj_juceg'])) errors.push('PJ: anexar todos os documentos obrigatórios.');
       }
       if(role==='REP'){
         if(!$('#rep_tipo').value) errors.push('Representante: selecione o tipo (PF ou PJ).');
-        ['rep_nome','rep_cpf','contrib_id','rep_email','rep_tel'].forEach(id=>{ if(!document.getElementById(id).value) errors.push('Representante: campo obrigatório ausente ('+id+').'); });
+        if(!$('#rep_nome').value) errors.push('Representante: Nome é obrigatório.');
+        if(onlyDigits($('#rep_cpf').value).length!==11) errors.push('Representante: CPF inválido.');
+        if(!$('#contrib_id').value) errors.push('Representante: CPF/CNPJ do representado é obrigatório.');
+        if(!$('#rep_email').value) errors.push('Representante: E-mail é obrigatório.');
+        if(onlyDigits($('#rep_tel').value).length<10) errors.push('Representante: Telefone inválido.');
         const baseOK=ensureFilesSelected(['rep_docid','rep_endereco','rep_proc']); if(!baseOK) errors.push('Representante: anexar Documento de identificação, Comprovante de endereço e Procuração.');
         if($('#rep_tipo').value==='PJ'){ if(!ensureFilesSelected(['rep_contrato','rep_juceg'])) errors.push('Representante PJ: anexar Contrato Social e Certidão da JUCEG.'); }
       }
@@ -317,7 +331,8 @@
       const data = await resp.json();
       out.innerHTML = `Enviado com sucesso. Protocolo: <strong>${data.submissionId}</strong>.`;
       out.style.color = '#065f46';
-      form.reset(); secPF.classList.add('hidden'); secPJ.classList.add('hidden'); secREP.classList.add('hidden');
+      // não resetamos para o usuário poder rever; se preferir, descomente abaixo.
+      // form.reset(); secPF.classList.add('hidden'); secPJ.classList.add('hidden'); secREP.classList.add('hidden');
     });
   </script>
 </body>

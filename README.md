@@ -1,22 +1,19 @@
-# Quitagoias — Envio por E-mail (sem gov.br, sem PDF)
+# Quitagoias — E-mail (PF/PJ/Procurador) — v2
+- Sem gov.br, sem PDF.
+- Seleção de **um único perfil**.
+- Uploads em **lista** (uma linha por campo).
+- Declaração em **duas checkboxes** (penas da lei + LGPD).
+- **E-mail com anexos** ao endereço institucional (`RECIPIENT`).
+- **E-mail de comprovante** ao solicitante (assunto fixo: `QUITAGOIÁS: Comprovante de Protocolo`).
 
-Pronto para subir no **Render** ou em um servidor próprio. Seleção de **um único perfil** (PF/PJ/Representante) e **envio de anexos por e-mail** para `guilherme.amaral@pge.go.gov.br`.
-
-## Rodar localmente
+## Como rodar localmente
 ```bash
 npm i
 cp .env.example .env
-# edite .env com seu SMTP
+# preencha SMTP_*
 npm start
-# abra http://localhost:3000
+# http://localhost:3000
 ```
 
-## Render (grátis)
-- Create New → **Web Service** → conecte ao GitHub.
-- **Build Command**: `npm install`
-- **Start Command**: `node server.js`
-- Em **Environment**, defina as variáveis do `.env`.
-
-## Observações
-- Limite de upload: **25MB por arquivo**, até 30 anexos (ajuste em `server.js`).
-- Use remetente do seu próprio domínio (`MAIL_FROM`) com SPF/DKIM/DMARC para boa entregabilidade.
+## Render
+Build: `npm install`  •  Start: `node server.js`  •  Configure as variáveis do `.env` em Settings → Environment.

@@ -32,6 +32,37 @@ const transporter = nodemailer.createTransport({
   auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined
 });
 
+function summarize(fields) {
+  const role = fields.role;
+  const lines = [`Perfil: ${role}`];
+  if (role === 'PF') {
+    lines.push(`Nome: ${fields.pf_nome || ''}`);
+    lines.push(`CPF: ${fields.pf_cpf || ''}`);
+    lines.push(`E-mail: ${fields.pf_email || ''}`);
+    lines.push(`Telefone: ${fields.pf_tel || ''}`);
+  } else if (role === 'PJ') {
+    lines.push(`Empresa: ${fields.pj_nome || ''}`);
+    lines.push(`CNPJ: ${fields.pj_cnpj || ''}`);
+    lines.push(`E-mail: ${fields.pj_email || ''}`);
+    lines.push(`Telefone: ${fields.pj_tel || ''}`);
+  } else if (role === 'REP') {
+    lines.push(`Tipo: ${fields.rep_tipo || ''}`);
+    lines.push(`Representante: ${fields.rep_nome || ''}`);
+    lines.push(`CPF do Representante: ${fields.rep_cpf || ''}`);
+    lines.push(`Representado (CPF/CNPJ): ${fields.contrib_id || ''}`);
+    lines.push(`E-mail: ${fields.rep_email || ''}`);
+    lines.push(`Telefone: ${fields.rep_tel || ''}`);
+  }
+  return lines.join('\n');
+}
+
+function extractApplicantEmail(fields) {
+  if (fields.role === 'PF') return fields.pf_email;
+  if (fields.role === 'PJ') return fields.pj_email;
+  if (fields.role === 'REP') return fields.rep_email;
+  return null;
+}
+
 app.post('/api/submit', upload.any(), async (req, res) => {
   try {
     const fields = req.body || {};
@@ -44,34 +75,56 @@ app.post('/api/submit', upload.any(), async (req, res) => {
       return res.status(400).json({ error: 'Inclua os anexos obrigatórios.' });
     }
 
+    const submissionId = crypto.randomUUID();
+
+    // hash de integridade
     const hash = crypto.createHash('sha256');
     hash.update(JSON.stringify(fields));
     for (const f of files) hash.update(f.buffer);
     const digest = hash.digest('hex');
 
-    const subject = `Quitagoias – Cadastro ${role} – ${new Date().toLocaleString('pt-BR')}`;
-    const textParts = [
-      'Cadastro Quitagoias – Transação Tributária',
-      `Perfil: ${role}`,
-      '',
-      'Campos informados:',
-      JSON.stringify(fields, null, 2),
-      '',
-      `Hash (SHA-256) do envio: ${digest}`
-    ];
+    const summary = summarize(fields);
 
-    const attachments = files.map(f => ({ filename: f.originalname, content: f.buffer, contentType: f.mimetype }));
-
-    const mail = await transporter.sendMail({
+    // e-mail institucional (com anexos)
+    await transporter.sendMail({
       from: process.env.MAIL_FROM || 'nao-responda@seu-dominio.br',
       to: process.env.RECIPIENT || 'guilherme.amaral@pge.go.gov.br',
-      subject,
-      text: textParts.join('\n'),
-      attachments
+      subject: `Quitagoias – Cadastro ${role} – Protocolo ${submissionId}`,
+      text: [
+        'Cadastro Quitagoias – Transação Tributária',
+        `Protocolo: ${submissionId}`,
+        '',
+        summary,
+        '',
+        'Observação: Nos termos do artigo 5°, § 5° do Edital n° 001/2025, o solicitante poderá ser estado a complementar as informações ou documentação necessária para formalização do cadastro, através do e-mail informado. Fique atento às comunicações oficiais.',
+        '',
+        `Hash (SHA-256) do envio: ${digest}`
+      ].join('\n'),
+      attachments: files.map(f => ({ filename: f.originalname, content: f.buffer, contentType: f.mimetype }))
     });
 
-    const submissionId = crypto.randomUUID();
-    res.json({ ok: true, submissionId, hash: digest, messageId: mail.messageId });
+    // e-mail de comprovante ao solicitante (sem anexos)
+    const applicantEmail = extractApplicantEmail(fields);
+    if (applicantEmail) {
+      await transporter.sendMail({
+        from: process.env.MAIL_FROM || 'nao-responda@seu-dominio.br',
+        to: applicantEmail,
+        subject: 'QUITAGOIÁS: Comprovante de Protocolo',
+        text: [
+          'Seu protocolo no Programa Quitagoias foi realizado com sucesso.',
+          `Protocolo: ${submissionId}`,
+          '',
+          'Síntese das informações encaminhadas:',
+          summary,
+          '',
+          'Observação: Nos termos do artigo 5°, § 5° do Edital n° 001/2025, o solicitante poderá ser estado a complementar as informações ou documentação necessária para formalização do cadastro, através do e-mail informado. Fique atento às comunicações oficiais.',
+          '',
+          'Este e-mail não recebe respostas.'
+        ].join('\n')
+      });
+    }
+
+    res.json({ ok: true, submissionId, hash: digest });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Falha ao processar o envio.' });
