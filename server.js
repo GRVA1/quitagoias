@@ -126,8 +126,8 @@ app.post('/api/submit', upload.any(), async (req, res) => {
 
     res.json({ ok: true, submissionId, hash: digest });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Falha ao processar o envio.' });
+    console.error('Erro em /api/submit:', err);
+    res.status(500).json({ error: 'Falha ao processar o envio', detail: (err && err.message) || 'sem detalhe' });
   }
 });
 
